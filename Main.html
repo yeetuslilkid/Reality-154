@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reality 154 - Status Center</title>
+
+<style>
+:root {
+  --bg: #080817;
+  --panel: #15132c;
+  --panel2: #201b40;
+  --purple: #9b65ff;
+  --blue: #43c9ff;
+  --text: #f5f1ff;
+  --muted: #aaa2c5;
+  --green: #4ce5a2;
+  --yellow: #ffd166;
+  --red: #ff657f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #30205c 0%, transparent 48%),
+    linear-gradient(160deg, #080817, #11102a 60%, #080817);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 25px 18px 45px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #514078;
+  padding-bottom: 15px;
+}
+
+.logo {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #c5a5ff;
+}
+
+.live {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 48px 10px 35px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 9vw, 76px);
+  margin: 0;
+  letter-spacing: 5px;
+  text-shadow: 0 0 25px #9860ff;
+}
+
+.hero p {
+  color: #c5b9e9;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.orb {
+  width: 145px;
+  height: 145px;
+  margin: 30px auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #d5c5ff, #9c57ff 25%,
+    #4a28a6 55%, #11102b 75%);
+  box-shadow: 0 0 35px #955cff, 0 0 85px #5836c9;
+  animation: pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 55px #bb8aff, 0 0 110px #5836c9;
+  }
+}
+
+.panel {
+  background: linear-gradient(145deg, #1b1736, #111126);
+  border: 1px solid #514078;
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 25px #0005;
+}
+
+.panel h2 {
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin: 0 0 18px;
+  color: #c7aaff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media(max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 35px; }
+}
+
+.status-card {
+  background: #211c40;
+  padding: 16px;
+  border-radius: 9px;
+  border-left: 3px solid var(--purple);
+}
+
+.status-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-value {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.dot {
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  margin-right: 7px;
+  background: var(--green);
+  box-shadow: 0 0 9px currentColor;
+}
+
+select, input, textarea {
+  width: 100%;
+  background: #0c0b1e;
+  color: white;
+  border: 1px solid #59447e;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 7px;
+  font-family: Arial, sans-serif;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: var(--purple);
+}
+
+button {
+  background: linear-gradient(100deg, #7844db, #a66aff);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover { filter: brightness(1.2); }
+
+.secondary {
+  background: #30274d;
+  border: 1px solid #66508e;
+}
+
+.danger { background: #922f4b; }
+
+.integrity-number {
+  font-size: 48px;
+  font-weight: bold;
+  color: #c5a5ff;
+  margin: 5px 0;
+}
+
+.progress {
+  width: 100%;
+  height: 13px;
+  background: #33294e;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6e42e9, #51d7ff);
+  width: 98%;
+  transition: width .4s;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.incident {
+  background: #211c40;
+  border-left: 3px solid var(--yellow);
+  border-radius: 7px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.incident strong { font-size: 13px; }
+
+.incident p {
+  color: #c2bad8;
+  font-size: 12px;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.incident small {
+  color: #9e91bf;
+  font-size: 10px;
+}
+
+.countdown {
+  text-align: center;
+  font-size: clamp(25px, 6vw, 42px);
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #bda1ff;
+  margin: 20px 0;
+}
+
+.editor {
+  border: 1px dashed #7556aa;
+  background: #15122c;
+}
+
+.footer {
+  text-align: center;
+  padding: 28px 10px;
+  color: #786e98;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <div class="logo">R154 // MULTIVERSE NETWORK</div>
+    <div class="live">● MONITORING ACTIVE</div>
+  </div>
+
+  <section class="hero">
+    <h1>REALITY 154</h1>
+    <p>INTERDIMENSIONAL STATUS CENTER</p>
+    <div class="orb"></div>
+    <p>WELCOME TO THE ISLAND</p>
+  </section>
+
+  <!-- OVERALL STATUS -->
+  <section class="panel">
+    <h2>▰ REALITY OVERVIEW</h2>
+    <div class="grid">
+      <div>
+        <div class="muted">CURRENT CLASSIFICATION</div>
+        <h3>REALITY 154</h3>
+      </div>
+      <div>
+        <div class="muted">NETWORK STATUS</div>
+        <h3 id="overallStatus">OPERATIONAL</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM STATUS -->
+  <section class="panel">
+    <h2>▰ LIVE SYSTEM MONITOR</h2>
+    <div class="grid" id="statusGrid"></div>
+  </section>
+
+  <!-- REALITY INTEGRITY -->
+  <section class="panel">
+    <h2>▰ REALITY INTEGRITY</h2>
+    <div class="integrity-number">
+      <span id="integrityNumber">98</span>%
+    </div>
+    <div class="progress">
+      <div class="progress-fill" id="integrityBar"></div>
+    </div>
+    <div class="muted" id="integrityDescription">
+      Reality stability within normal parameters.
+    </div>
+  </section>
+
+  <!-- RIFT MONITOR -->
+  <section class="panel">
+    <h2>▰ RIFT MONITORING</h2>
+    <div class="grid">
+      <div class="status-card">
+        <small>ACTIVE RIFTS</small>
+        <h2 id="riftCount">0</h2>
+      </div>
+      <div class="status-card">
+        <small>RIFT ACTIVITY</small>
+        <h3 id="riftLevel">LOW</h3>
+      </div>
+    </div>
+    <p class="muted">
+      Monitoring dimensional disturbances across Reality 154.
+    </p>
+  </section>
+
+  <!-- INCIDENT LOG -->
+  <section class="panel">
+    <h2>▰ INCIDENT DATABASE</h2>
+    <div id="incidentList"></div>
+    <p class="muted" id="noIncidents">No recorded incidents.</p>
+  </section>
+
+  <!-- EVENT COUNTDOWN -->
+  <section class="panel">
+    <h2>▰ UPCOMING REALITY EVENT</h2>
+    <div class="muted" id="eventName">
+      NEXT DIMENSIONAL EVENT
+    </div>
+    <div class="countdown" id="countdown">NOT SCHEDULED</div>
+    <div class="muted" style="text-align:center" id="eventDate">
+      Awaiting event coordinates.
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section class="panel editor" id="adminPanel">
+    <h2>▰ OVERSEER CONTROL PANEL</h2>
+    <p class="muted">
+      AUTHORIZED PERSONNEL ONLY // LOCAL BROWSER SETTINGS
+    </p>
+
+    <h3>System controls</h3>
+    <div id="editControls"></div>
+
+    <h3>Reality integrity</h3>
+    <label class="muted" for="integrityInput">
+      Adjust stability percentage
+    </label>
+    <input type="range" min="0" max="100" id="integrityInput" value="98">
+    <p id="integrityPreview">98%</p>
+
+    <h3>Rift controls</h3>
+    <label class="muted">Active rift count</label>
+    <input type="number" id="riftInput" min="0" max="999" value="0">
+    <label class="muted">Rift activity level</label>
+    <select id="riftLevelInput">
+      <option>LOW</option>
+      <option>MODERATE</option>
+      <option>HIGH</option>
+      <option>CRITICAL</option>
+    </select>
+
+    <h3>Upcoming event</h3>
+    <label class="muted">Event name</label>
+    <input id="eventNameInput" placeholder="Example: THE FINAL COLLAPSE">
+    <label class="muted">Event date and time</label>
+    <input type="datetime-local" id="eventDateInput">
+    <button onclick="saveEvent()">UPDATE EVENT</button>
+
+    <h3>Incident database</h3>
+    <label class="muted">Incident title</label>
+    <input id="incidentTitle" placeholder="Incident title...">
+
+    <label class="muted">Incident description</label>
+    <textarea id="incidentDescription" rows="3"
+      placeholder="Describe the incident..."></textarea>
+
+    <label class="muted">Incident classification</label>
+    <select id="incidentSeverity">
+      <option value="INFO">INFORMATION</option>
+      <option value="WARNING">WARNING</option>
+      <option value="DANGER">DANGER</option>
+      <option value="CRITICAL">CRITICAL</option>
+    </select>
+
+    <button onclick="addIncident()">ADD INCIDENT</button>
+    <button class="danger" onclick="clearIncidents()">
+      CLEAR INCIDENT LOG
+    </button>
+
+    <hr style="border-color:#514078;margin:25px 0">
+
+    <button class="secondary" onclick="resetAll()">
+      RESET ALL SETTINGS
+    </button>
+    <p class="muted">
+      Changes are saved automatically in this browser.
+    </p>
+  </section>
+
+  <div class="footer">
+    REALITY 154 // ZERO POINT AUTHORITY<br><br>
+    ALL REALITY SYSTEMS ARE SUBJECT TO CHANGE<br>
+    UNAUTHORIZED ACCESS IS PROHIBITED
+  </div>
+
+</div>
+
+<script>
+const defaults = {
+  statuses: [
+    {name:"ZERO POINT", value:"STABLE"},
+    {name:"REALITY RIFTS", value:"MONITORED"},
+    {name:"CORRUPTION", value:"DETECTED"},
+    {name:"ISLAND SYSTEMS", value:"OPERATIONAL"}
+  ],
+  integrity:98,
+  rifts:0,
+  riftLevel:"LOW",
+  eventName:"NEXT DIMENSIONAL EVENT",
+  eventDate:"",
+  incidents:[]
+};
+
+let data;
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem("reality154Data");
+    data = saved ? {...structuredClone(defaults), ...JSON.parse(saved)} :
+      structuredClone(defaults);
+  } catch(e) {
+    data = structuredClone(defaults);
+  }
+
+  if (!Array.isArray(data.statuses) ||
+      !Array.isArray(data.incidents)) {
+    data = structuredClone(defaults);
+  }
+}
+
+function saveData() {
+  localStorage.setItem("reality154Data", JSON.stringify(data));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function colorFor(value) {
+  const v = value.toUpperCase();
+  if (["STABLE","OPERATIONAL","MONITORED","LOW","RESOLVED","ONLINE"].includes(v))
+    return "var(--green)";
+  if (["WARNING","MODERATE","DETECTED","HIGH"].includes(v))
+    return "var(--yellow)";
+  if (["CRITICAL","OFFLINE","UNSTABLE","DANGER"].includes(v))
+    return "var(--red)";
+  return "var(--blue)";
+}
+
+function renderStatuses() {
+  const grid = document.getElementById("statusGrid");
+  const editor = document.getElementById("editControls");
+
+  grid.innerHTML = "";
+  editor.innerHTML = "";
+
+  data.statuses.forEach((item, i) => {
+    const color = colorFor(item.value);
+
+    grid.innerHTML += `
+      <div class="status-card">
+        <small>${escapeHTML(item.name)}</small>
+        <div class="status-line">
+          <span class="status-value">
+            <span class="dot" style="background:${color};color:${color}"></span>
+            ${escapeHTML(item.value)}
+          </span>
+        </div>
+      </div>`;
+
+    editor.innerHTML += `
+      <label class="muted">${escapeHTML(item.name)}</label>
+      <select onchange="changeStatus(${i},this.value)">
+        ${["STABLE","OPERATIONAL","MONITORED","DETECTED",
+           "WARNING","UNSTABLE","OFFLINE","ONLINE"]
+           .map(v=>`<option ${v===item.value?"selected":""}>${v}</option>`)
+           .join("")}
+      </select>`;
+  });
+
+  const issue = data.statuses.some(s =>
+    ["UNSTABLE","OFFLINE","CRITICAL"].includes(s.value));
+  document.getElementById("overallStatus").textContent =
+    issue ? "ISSUES DETECTED" : "OPERATIONAL";
+}
+
+function changeStatus(i, value) {
+  data.statuses[i].value = value;
+  saveData();
+  renderStatuses();
+}
+
+function renderIntegrity() {
+  const n = Math.max(0, Math.min(100, Number(data.integrity) || 0));
+  data.integrity = n;
+
+  document.getElementById("integrityNumber").textContent = n;
+  document.getElementById("integrityBar").style.width = n + "%";
+  document.getElementById("integrityInput").value = n;
+  document.getElementById("integrityPreview").textContent = n + "%";
+
+  let description = "Reality stability within normal parameters.";
+  if (n < 25) description = "CRITICAL: Reality integrity severely compromised.";
+  else if (n < 50) description = "WARNING: Significant reality instability.";
+  else if (n < 75) description = "CAUTION: Reality integrity declining.";
+
+  document.getElementById("integrityDescription").textContent = description;
+}
+
+document.getElementById("integrityInput").addEventListener("input", e => {
+  data.integrity = Number(e.target.value);
+  renderIntegrity();
+  saveData();
+});
+
+function renderRifts() {
+  document.getElementById("riftCount").textContent = data.rifts;
+  document.getElementById("riftLevel").textContent = data.riftLevel;
+  document.getElementById("riftInput").value = data.rifts;
+  document.getElementById("riftLevelInput").value = data.riftLevel;
+}
+
+document.getElementById("riftInput").addEventListener("change", e => {
+  data.rifts = Math.max(0, Math.min(999, Number(e.target.value) || 0));
+  saveData();
+  renderRifts();
+});
+
+document.getElementById("riftLevelInput").addEventListener("change", e => {
+  data.riftLevel = e.target.value;
+  saveData();
+  renderRifts();
+});
+
+function renderIncidents() {
+  const list = document.getElementById("incidentList");
+  const empty = document.getElementById("noIncidents");
+
+  list.innerHTML = "";
+  empty.style.display = data.incidents.length ? "none" : "block";
+
+  data.incidents.forEach(item => {
+    const color = item.severity === "CRITICAL" ||
+                  item.severity === "DANGER" ? "var(--red)" :
+                  item.severity === "WARNING" ? "var(--yellow)" :
+                  "var(--blue)";
+
+    list.innerHTML += `
+      <div class="incident" style="border-left-color:${color}">
+        <small>${escapeHTML(item.time)} // ${escapeHTML(item.severity)}</small>
+        <br><strong>${escapeHTML(item.title)}</strong>
+        <p>${escapeHTML(item.description)}</p>
+      </div>`;
+  });
+}
+
+function addIncident() {
+  const title = document.getElementById("incidentTitle").value.trim();
+  const description =
+    document.getElementById("incidentDescription").value.trim();
+  const severity = document.getElementById("incidentSeverity").value;
+
+  if (!title) {
+    alert("Please enter an incident title.");
+    return;
+  }
+
+  data.incidents.unshift({
+    title,
+    description,
+    severity,
+    time:new Date().toLocaleString()
+  });
+
+  data.incidents = data.incidents.slice(0, 50);
+
+  document.getElementById("incidentTitle").value = "";
+  document.getElementById("incidentDescription").value = "";
+
+  saveData();
+  renderIncidents();
+}
+
+function clearIncidents() {
+  if (!confirm("Clear the entire incident database?")) return;
+  data.incidents = [];
+  saveData();
+  renderIncidents();
+}
+
+function renderEvent() {
+  document.getElementById("eventName").textContent =
+    data.eventName || "NEXT DIMENSIONAL EVENT";
+
+  document.getElementById("eventNameInput").value = data.eventName;
+  document.getElementById("eventDateInput").value = data.eventDate;
+  document.getElementById("eventDate").textContent =
+    data.eventDate ? new Date(data.eventDate).toLocaleString() :
+    "Awaiting event coordinates.";
+}
+
+function saveEvent() {
+  data.eventName =
+    document.getElementById("eventNameInput").value.trim() ||
+    "NEXT DIMENSIONAL EVENT";
+
+  data.eventDate = document.getElementById("eventDateInput").value;
+
+  saveData();
+  renderEvent();
+  updateCountdown();
+}
+
+function updateCountdown() {
+  const display = document.getElementById("countdown");
+
+  if (!data.eventDate) {
+    display.textContent = "NOT SCHEDULED";
+    return;
+  }
+
+  const target = new Date(data.eventDate).getTime();
+  const difference = target - Date.now();
+
+  if (Number.isNaN(target)) {
+    display.textContent = "INVALID DATE";
+    return;
+  }
+
+  if (difference <= 0) {
+    display.textContent = "EVENT IN PROGRESS / PASSED";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor(difference % 86400000 / 3600000);
+  const minutes = Math.floor(difference % 3600000 / 60000);
+  const seconds = Math.floor(difference % 60000 / 1000);
+
+  display.textContent =
+    `${days}D ${hours}H ${minutes}M ${seconds}S`;
+}
+
+function resetAll() {
+  if (!confirm("Reset every Reality 154 setting?")) return;
+  data = structuredClone(defaults);
+  saveData();
+  renderAll();
+}
+
+function renderAll() {
+  renderStatuses();
+  renderIntegrity();
+  renderRifts();
+  renderIncidents();
+  renderEvent();
+  updateCountdown();
+}
+
+loadData();
+renderAll();
+
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
